@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix Globe</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      overflow: hidden;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      color: #fff;
+    }
+    #app {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+    canvas { display: block; }
+    #title {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #e50914;
+      text-transform: uppercase;
+      pointer-events: none;
+      text-shadow: 0 0 20px rgba(229, 9, 20, 0.6);
+      z-index: 10;
+    }
+    #tooltip {
+      position: absolute;
+      display: none;
+      background: rgba(20, 20, 20, 0.95);
+      border: 1px solid #e50914;
+      border-radius: 6px;
+      padding: 10px 16px;
+      pointer-events: none;
+      z-index: 20;
+      max-width: 260px;
+      backdrop-filter: blur(8px);
+    }
+    #tooltip .tt-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    #tooltip .tt-region {
+      font-size: 12px;
+      color: #e50914;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    #tooltip .tt-genre {
+      font-size: 12px;
+      color: #aaa;
+    }
+    #instructions {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+      color: #666;
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="title">Netflix Global Originals</div>
+    <div id="tooltip">
+      <div class="tt-title"></div>
+      <div class="tt-region"></div>
+      <div class="tt-genre"></div>
+    </div>
+    <div id="instructions">Drag to rotate &middot; Scroll to zoom &middot; Hover labels for details</div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
